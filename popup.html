@@ -96,28 +96,17 @@
       .toggle:checked::before {
         transform: translateX(16px);
       }
-      #info {
-        margin-top: 16px;
+      #siteLinks {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        font-size: 11px;
-        color: #94a3b8;
-        cursor: pointer;
+        gap: 4px;
+        margin-top: 8px;
+        font-size: 12px;
+        color: #64748b;
+        text-align: center;
       }
-      #info svg {
-        width: 14px;
-        height: 14px;
-        fill: #94a3b8;
-      }
-      #info span {
-        opacity: 0;
-        transition: opacity 0.2s ease;
-      }
-      #info:hover span {
-        opacity: 1;
+      #siteLinks a {
+        color: #667eea;
       }
     </style>
   </head>
@@ -126,19 +115,12 @@
     <button id="viewSaved" style="margin-top: 8px">
       View All Saved Offers
     </button>
-    <div class="test-mode" id="testModeContainer" style="display: none">
+    <div class="test-mode" id="testModeContainer">
       <label for="testMode">Test mode (5 offers)</label>
       <input type="checkbox" id="testMode" class="toggle" />
     </div>
     <div id="status"></div>
-    <div id="info">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-        <path
-          d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"
-        />
-      </svg>
-      <span>made in milwaukee with beer</span>
-    </div>
-    <script src="popup.js"></script>
+    <div id="siteLinks"></div>
+    <script type="module" src="/src/popup.ts"></script>
   </body>
 </html>

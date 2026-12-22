@@ -1,12 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "Offers Adder",
-  "version": "1.2",
-  "description": "Automatically adds all Chase and Amex Offers to your account with one click.",
+  "name": "Coupon Clicker",
+  "version": "2.0.0",
+  "description": "Adds all Chase and Amex Offers, Target Circle offers, CVS ExtraCare and Wegmans coupons to your account with one click.",
   "permissions": ["scripting", "tabs", "storage"],
   "host_permissions": [
     "https://*.americanexpress.com/*",
-    "https://*.chase.com/*"
+    "https://*.chase.com/*",
+    "https://*.target.com/*",
+    "https://*.cvs.com/*",
+    "https://*.wegmans.com/*"
   ],
   "browser_specific_settings": {
     "gecko": {
@@ -19,11 +22,11 @@
     "gecko_android": {}
   },
   "icons": {
-    "128": "/assets/icon-128.png"
+    "128": "/icon-128.png"
   },
   "action": {
     "default_popup": "popup.html",
     "default_title": "Add All Offers",
-    "default_icon": "/assets/icon-128.png"
+    "default_icon": "/icon-128.png"
   }
 }

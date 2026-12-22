@@ -1,7 +1,12 @@
-const browserAPI = typeof browser !== "undefined" ? browser : chrome;
-const content = document.getElementById("content");
+import { browserAPI } from "./browser-api";
+import { loadOffers } from "./storage";
+import type { SavedOffer } from "./types";
 
-const columns = [
+const content = document.getElementById("content")!;
+
+type Column = keyof SavedOffer;
+
+const columns: { label: string; key: Column }[] = [
   { label: "Name", key: "name" },
   { label: "Offer", key: "offer" },
   { label: "Source", key: "source" },
@@ -10,27 +15,27 @@ const columns = [
   { label: "Date Added", key: "date" },
 ];
 
-let sortCol = null;
+let sortCol: Column | null = null;
 let sortAsc = true;
-let allOffers = [];
+let allOffers: SavedOffer[] = [];
 let searchQuery = "";
 
-function sortOffers(offers) {
-  if (!sortCol) return offers;
+function sortOffers(offers: SavedOffer[]) {
+  const col = sortCol;
+  if (!col) return offers;
   return [...offers].sort((first, second) => {
-    const valA = (first[sortCol] || "").toString();
-    const valB = (second[sortCol] || "").toString();
-    if (sortCol === "date") {
-      return sortAsc
-        ? new Date(valA) - new Date(valB)
-        : new Date(valB) - new Date(valA);
+    const valA = (first[col] || "").toString();
+    const valB = (second[col] || "").toString();
+    const [timeA, timeB] = [Date.parse(valA), Date.parse(valB)];
+    if ((col === "date" || col === "expiration") && !isNaN(timeA) && !isNaN(timeB)) {
+      return sortAsc ? timeA - timeB : timeB - timeA;
     }
     const cmp = valA.localeCompare(valB, undefined, { sensitivity: "base" });
     return sortAsc ? cmp : -cmp;
   });
 }
 
-function filterOffers(offers) {
+function filterOffers(offers: SavedOffer[]) {
   if (!searchQuery) return offers;
   const query = searchQuery.toLowerCase();
   return offers.filter((offer) =>
@@ -40,7 +45,7 @@ function filterOffers(offers) {
   );
 }
 
-function render(offers) {
+function render(offers: SavedOffer[]) {
   allOffers = offers;
   if (!offers || offers.length === 0) {
     content.innerHTML = '<p class="empty">No saved offers yet.</p>';
@@ -89,7 +94,7 @@ function render(offers) {
 
   document.querySelectorAll("th[data-key]").forEach((th) => {
     th.addEventListener("click", () => {
-      const key = th.getAttribute("data-key");
+      const key = th.getAttribute("data-key") as Column;
       if (sortCol === key) {
         sortAsc = !sortAsc;
       } else {
@@ -100,23 +105,22 @@ function render(offers) {
     });
   });
 
-  document.getElementById("clearAll").addEventListener("click", async () => {
+  document.getElementById("clearAll")!.addEventListener("click", async () => {
+    if (!confirm("Remove all saved offers from this list?")) return;
     await browserAPI.storage.local.set({ savedOffers: [] });
     render([]);
   });
 }
 
-function escapeHtml(str) {
+function escapeHtml(str: string) {
   const div = document.createElement("div");
   div.textContent = str;
   return div.innerHTML;
 }
 
-document.getElementById("searchBox").addEventListener("input", (event) => {
-  searchQuery = event.target.value;
+document.getElementById("searchBox")!.addEventListener("input", (event) => {
+  searchQuery = (event.target as HTMLInputElement).value;
   render(allOffers);
 });
 
-browserAPI.storage.local.get(["savedOffers"]).then((result) => {
-  render(result.savedOffers || []);
-});
+loadOffers().then(render);

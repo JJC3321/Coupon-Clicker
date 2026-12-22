@@ -1,41 +1,50 @@
-# 💰 Offers Adder
+# Coupon Clicker
 
-**Stop leaving free money on the table.** Offers Adder activates all your Chase and American Express card offers in one click — no more scrolling through pages and clicking "Add" fifty times.
+A browser extension that adds every available offer to your account with one click:
 
-![Offers Adder in action](assets/main.png)
+| Site | Page to open | What it does |
+|------|--------------|--------------|
+| Chase Offers | Offers page of a card in your Chase account | Adds every offer to the card |
+| Amex Offers | https://global.americanexpress.com/offers/eligible | Adds every offer to the card |
+| Target Circle | https://www.target.com/deals/all?facet=tap_to_apply | Saves every "coupon to apply" (other Circle deals apply automatically) |
+| CVS ExtraCare | https://www.cvs.com/extracare/home | Sends every coupon to your card |
+| Wegmans | https://www.wegmans.com/shop/coupons | Clips every digital coupon |
 
-## 🌐 Install
+Forked from [pushkatel/offerAdder](https://github.com/pushkatel/offerAdder) (Chase + Amex) and
+extended with Target, CVS and Wegmans. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-| Browser | Link |
-|---------|------|
-| Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/offers-adder/lgnjjahmebcbjbbbhamofkiclbnecefn) |
-| Firefox | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/offers-adder/) |
-| Safari | 🔜 Coming soon |
+## Build and install
 
-## ⚡ How It Works
+```
+npm install
+npm run build
+```
 
-1. Log into your **Chase** or **Amex** account and go to the offers page
-2. Click the Offers Adder icon in your toolbar
-3. Hit the button — done. Every offer, added instantly.
+Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the
+`dist` folder. After rebuilding, click the reload icon on the extension's card.
 
-That's it. No signup, no account, no data collected. It just clicks the buttons so you don't have to.
+## Use
 
-## ✨ Features
+1. Sign in to the site and open its offers page (the popup links to them).
+2. Click the extension icon, then **Add All ... Offers**. Progress is shown on the page, with a
+   **Stop** button.
+3. **Test mode** limits a run to 5 offers - use it first to check a site still works.
+4. **View All Saved Offers** lists everything the extension has added.
 
-- **One click, all offers** — adds every available offer to your card(s) automatically
-- **Chase + Amex** — works on both banks' offer pages
-- **Saved Offers view** — browse and search all the offers you've added in one place
+## Development
 
-![Saved Offers view](assets/secondart.png)
+- `npm test` - unit tests (Vitest + jsdom) for the Target and CVS adapters
+- `npm run typecheck` - TypeScript only
+- Each site is one adapter in `src/sites/`, registered in `src/sites/meta.ts` (URL matching) and
+  `src/content.ts` (the script injected into the page). To add a store, add both plus its host to
+  `public/manifest.json`.
 
-## 🤔 Why?
+These sites change their markup often. If a site stops working, its selectors in `src/sites/`
+are the first thing to check.
 
-Chase and Amex give you cash back, points, and statement credits through card-linked offers — but only if you manually add them first. Most people never bother because it takes forever to click through them all. This extension does it in about 3 seconds.
+## Privacy and disclaimer
 
-## 🔒 Privacy
-
-Offers Adder runs entirely in your browser. It doesn't collect, store, or send your data anywhere. The only permissions it needs are to interact with the offers pages you're already on.
-
-## 📄 License
-
-MIT
+Everything runs in your browser, in your own signed-in session. Saved offers are kept in
+`chrome.storage.local`; nothing is sent anywhere. This is an unofficial tool, not affiliated with
+any of these companies, and automating clicks may be against a site's terms of use - use it on
+your own account at your own risk.
